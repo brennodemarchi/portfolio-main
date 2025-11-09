@@ -1,0 +1,206 @@
+/**
+ * Estilos Globais e Sistema de Design (index.css)
+ * 
+ * Este arquivo define o sistema de design completo da aplicação usando Tailwind CSS.
+ * 
+ * Estrutura:
+ * 1. Imports do Tailwind (@tailwind base, components, utilities)
+ * 2. Variáveis CSS customizadas no :root (tema claro) e .dark (tema escuro)
+ * 3. Estilos base globais (@layer base)
+ * 4. Utilitários personalizados (@layer utilities)
+ * 
+ * REGRAS IMPORTANTES:
+ * - TODAS as cores devem estar em formato HSL (Hue, Saturation, Lightness)
+ * - Use tokens semânticos (--background, --foreground) ao invés de cores diretas
+ * - Nunca use cores como 'white', 'black', '#fff' diretamente nos componentes
+ * - Gradientes, sombras e transições são definidos aqui como variáveis CSS
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tema Claro (:root)
+   * Define as cores e tokens visuais para o modo claro
+   */
+  :root {
+    /* Cores de fundo e texto principal */
+    --background: 40 20% 97%;           /* Fundo geral da aplicação */
+    --foreground: 25 25% 15%;           /* Texto principal */
+
+    /* Cores de cards e elementos elevados */
+    --card: 0 0% 100%;                  /* Fundo de cards */
+    --card-foreground: 25 25% 15%;      /* Texto em cards */
+
+    /* Cores de popovers (menus flutuantes) */
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Cores primárias (marca/identidade) */
+    --primary: 25 45% 25%;              /* Cor primária (marrom escuro) */
+    --primary-foreground: 40 20% 97%;   /* Texto sobre cor primária */
+
+    /* Cores secundárias (elementos de suporte) */
+    --secondary: 35 30% 85%;
+    --secondary-foreground: 25 45% 25%;
+
+    /* Cores de elementos desabilitados/silenciados */
+    --muted: 35 15% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Cores de destaque/ênfase */
+    --accent: 20 60% 55%;               /* Laranja queimado para destaques */
+    --accent-foreground: 40 20% 97%;
+
+    /* Cores de ações destrutivas (deletar, erro) */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 20% 97%;
+
+    /* Cores de elementos de formulário */
+    --border: 35 15% 88%;               /* Bordas gerais */
+    --input: 35 15% 88%;                /* Campos de entrada */
+    --ring: 25 45% 25%;                 /* Foco em elementos */
+
+    /* Raio de borda padrão */
+    --radius: 0.75rem;
+    
+    /* Tokens customizados: gradientes, sombras e transições */
+    --gradient-warm: linear-gradient(135deg, hsl(25 45% 25%) 0%, hsl(20 60% 55%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(40 20% 97%) 0%, hsl(35 15% 93%) 100%);
+    --shadow-elegant: 0 10px 40px -10px hsl(25 25% 15% / 0.15);
+    --shadow-soft: 0 4px 20px -4px hsl(25 25% 15% / 0.1);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Cores específicas para sidebars */
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /**
+   * Tema Escuro (.dark)
+   * Define as cores e tokens visuais para o modo escuro
+   * As mesmas variáveis do tema claro são redefinidas com valores apropriados
+   */
+  .dark {
+    --background: 25 25% 10%;           /* Fundo escuro */
+    --foreground: 40 20% 95%;           /* Texto claro */
+
+    --card: 25 20% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 25 20% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 40 20% 95%;              /* No modo escuro, a cor primária inverte */
+    --primary-foreground: 25 45% 25%;
+
+    --secondary: 25 15% 20%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 25 15% 20%;
+    --muted-foreground: 35 10% 60%;
+
+    --accent: 20 60% 55%;               /* Mantém o laranja para destaques */
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 25 15% 20%;
+    --input: 25 15% 20%;
+    --ring: 40 20% 85%;
+    
+    /* Tokens customizados para modo escuro */
+    --gradient-warm: linear-gradient(135deg, hsl(20 60% 55%) 0%, hsl(25 45% 35%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(25 25% 10%) 0%, hsl(25 20% 12%) 100%);
+    --shadow-elegant: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/**
+ * Estilos Base Globais
+ * Aplicados a elementos HTML diretamente
+ */
+@layer base {
+  * {
+    @apply border-border;               /* Aplica cor de borda padrão a todos os elementos */
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;  /* Estilos base do corpo */
+    font-family: 'Inter', sans-serif;   /* Fonte padrão */
+  }
+  
+  /* Títulos usam fonte serif (Cormorant) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant', serif;
+  }
+}
+
+/**
+ * Utilitários Personalizados
+ * Classes customizadas que podem ser usadas nos componentes
+ */
+@layer utilities {
+  /* Balanceamento de texto para melhor tipografia */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Animação de fade in (aparecer gradualmente) */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  /* Animação de slide up (deslizar para cima) */
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+  
+  /* Definição da animação fadeIn */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Definição da animação slideUp */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);      /* Começa 30px abaixo */
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);          /* Termina na posição original */
+    }
+  }
+}
